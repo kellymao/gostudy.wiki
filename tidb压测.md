@@ -5,11 +5,11 @@
 
 ### 2. 部署
 
-tiup cluster deploy tidb-test v4.0.0 topo.yaml ./topo.yaml --user tidb -p tidb  
+  `tiup cluster deploy tidb-test v4.0.0 topo.yaml ./topo.yaml --user tidb -p tidb ` 
 
 ### 3. 启动
 
-tiup cluster start tidb-test
+  tiup cluster start tidb-test
 
 ### 4. sysbench 测试
 
@@ -19,25 +19,25 @@ tiup cluster start tidb-test
 
 \###  vim cofig 
 
-mysql-host=127.0.0.1
+   mysql-host=127.0.0.1
 
-mysql-port=4000
+   mysql-port=4000
 
-mysql-user=root
+   mysql-user=root
 
-mysql-db=sbtest
+   mysql-db=sbtest
 
-time=300
+   time=300
 
-threads=8
+   threads=8
 
-report-interval=10
+   report-interval=10
 
-db-driver=mysql
+   db-driver=mysql
 
 创建数据库：
 
-create database sbtest;
+   ````create database sbtest;
 
 数据导入
 
