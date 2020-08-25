@@ -1,6 +1,7 @@
 ### 测试环境配置
 
 >操作系统配置: CentOS Linux release 7.2.1511 (Core)
+
 >硬件配置： 一台云CVM部署tidb集群 、CVM主机配置 8核 32G 
 
 | 实例        | 个数    |  
