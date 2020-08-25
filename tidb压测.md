@@ -1,17 +1,24 @@
 ### 1. 编辑topo.yaml 配置文件，详细参数参考
-https://github.com/pingcap-incubator/tidb-in-action/blob/master/session4/chapter8/threadpool-optimize.md
-https://github.com/pingcap/docs-cn/blob/release-4.0/config-templates/complex-mini.yaml 详细配置模板
+//: https://github.com/pingcap-incubator/tidb-in-action/blob/master/session4/chapter8/threadpool-optimize.md
+
+//: https://github.com/pingcap/docs-cn/blob/release-4.0/config-templates/complex-mini.yaml   详细配置模板
 
 ### 2. 部署
+
 tiup cluster deploy tidb-test v4.0.0 topo.yaml ./topo.yaml --user tidb -p tidb  
 
 ### 3. 启动
+
 tiup cluster start tidb-test
 
 ### 4. sysbench 测试
+
 ###https://docs.pingcap.com/zh/tidb/stable/benchmark-tidb-using-sysbench
+
 配置文件参考示例如下：
+
 ## vim cofig 
+
 mysql-host=127.0.0.1
 mysql-port=4000
 mysql-user=root
