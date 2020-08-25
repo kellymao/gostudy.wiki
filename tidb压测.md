@@ -18,7 +18,7 @@
 
 ### 2. 部署
 
-  `tiup cluster deploy tidb-test v4.0.0 topo.yaml ./topo.yaml --user tidb -p tidb ` 
+  `tiup cluster deploy tidb-test v4.0.0 topo.yaml  --user tidb -p tidb ` 
 
 ### 3. 启动
 
@@ -68,7 +68,7 @@
 
 测试
 ```
-[root@VM_24_22_centos tidb]# sysbench --config-file=config oltp_read_write --tables=32 --table-size=10000 run 
+[root@VM_centos tidb]# sysbench --config-file=config oltp_read_write --tables=32 --table-size=10000 run 
 sysbench 1.0.9 (using system LuaJIT 2.0.4)
 
 Running the test with following options:
@@ -166,7 +166,7 @@ INSERT - Takes(s): 160.0, Count: 153109, OPS: 956.9, Avg(us): 16683, Min(us): 32
 
 \### 测试 
 ```
-[root@VM_24_22_centos go-ycsb]# ./bin/go-ycsb run mysql -P workloads/workloada -p recordcount=10000 -p mysql.host=127.0.0.1 -p mysql.port=4000 --threads 256
+[root@VM_centos go-ycsb]# ./bin/go-ycsb run mysql -P workloads/workloada -p recordcount=10000 -p mysql.host=127.0.0.1 -p mysql.port=4000 --threads 256
 ***************** properties *****************
 "mysql.host"="127.0.0.1"
 "threadcount"="256"
@@ -200,7 +200,7 @@ UPDATE - Takes(s): 1.4, Count: 385, OPS: 282.0, Avg(us): 43540, Min(us): 9660, M
 运行测试
 
 ```
-[root@VM_24_22_centos go-tpc]# ./bin/go-tpc tpcc -H 127.0.0.1 -P 4000 -D tpcc --warehouses 2 run --time 10m --threads 8 
+[root@VM_centos go-tpc]# ./bin/go-tpc tpcc -H 127.0.0.1 -P 4000 -D tpcc --warehouses 2 run --time 10m --threads 8 
 
 [Summary] PAYMENT - Takes(s): 599.9, Count: 15355, TPM: 1535.8, Sum(ms): 2430318, Avg(ms): 158, 90th(ms): 512, 99th(ms): 512, 99.9th(ms): 1000
 [Summary] PAYMENT_ERR - Takes(s): 599.9, Count: 4, TPM: 0.4, Sum(ms): 2610, Avg(ms): 652, 90th(ms): 1000, 99th(ms): 1000, 99.9th(ms): 1000
