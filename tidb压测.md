@@ -115,12 +115,12 @@ Threads fairness:
     execution time (avg/stddev):   300.0186/0.02
 
 ```
-![](https://github.com/kellymao/gostudy/blob/master/photo/1-0.png)
-![](https://github.com/kellymao/gostudy/blob/master/photo/1-1.png)
-![](https://github.com/kellymao/gostudy/blob/master/photo/1-2.png)
-![](https://github.com/kellymao/gostudy/blob/master/photo/1-3.png)
-![](https://github.com/kellymao/gostudy/blob/master/photo/1-4.png)
-![](https://github.com/kellymao/gostudy/blob/master/photo/1-5.png)
+![图1](https://github.com/kellymao/gostudy/blob/master/photo/1-0.png)
+![图2](https://github.com/kellymao/gostudy/blob/master/photo/1-1.png)
+![图3](https://github.com/kellymao/gostudy/blob/master/photo/1-2.png)
+![图4](https://github.com/kellymao/gostudy/blob/master/photo/1-3.png)
+![图5](https://github.com/kellymao/gostudy/blob/master/photo/1-4.png)
+![图6](https://github.com/kellymao/gostudy/blob/master/photo/1-5.png)
 
 ### 5.  go-ycsb测试
 
