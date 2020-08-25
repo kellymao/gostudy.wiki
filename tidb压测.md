@@ -1,3 +1,15 @@
+### 测试环境配置
+
+>操作系统配置: CentOS Linux release 7.2.1511 (Core)
+>硬件配置： 一台云CVM部署tidb集群 、CVM主机配置 8核 32G 
+
+| 实例        | 个数    |  
+| --------    | -----: 
+| TiKV        | 3      
+| TiDB        | 1      
+| PD          | 1      
+
+
 ### 1. 编辑topo.yaml 配置文件，详细参数参考
 > https://github.com/pingcap-incubator/tidb-in-action/blob/master/session4/chapter8/threadpool-optimize.md
 
@@ -167,3 +179,24 @@ Run finished, takes 1.424070106s
 READ   - Takes(s): 1.4, Count: 383, OPS: 270.1, Avg(us): 11648, Min(us): 674, Max(us): 40991, 99th(us): 34000, 99.9th(us): 41000, 99.99th(us): 41000
 UPDATE - Takes(s): 1.4, Count: 385, OPS: 282.0, Avg(us): 43540, Min(us): 9660, Max(us): 87642, 99th(us): 84000, 99.9th(us): 88000, 99.99th(us): 88000
 ```
+### 6. go-tpc测试
+
+安装方式
+>○ git clone https://github.com/pingcap/go-tpc.git
+>○ make build
+
+准备数据
+
+`./bin/go-tpc tpcc -H 127.0.0.1 -P 4000 -D tpcc --warehouses 2 prepare -T 8  `
+
+运行测试
+
+```
+[root@VM_24_22_centos go-tpc]# ./bin/go-tpc tpcc -H 127.0.0.1 -P 4000 -D tpcc --warehouses 2 run --time 10m --threads 8 
+
+[Summary] PAYMENT - Takes(s): 599.9, Count: 15355, TPM: 1535.8, Sum(ms): 2430318, Avg(ms): 158, 90th(ms): 512, 99th(ms): 512, 99.9th(ms): 1000
+[Summary] PAYMENT_ERR - Takes(s): 599.9, Count: 4, TPM: 0.4, Sum(ms): 2610, Avg(ms): 652, 90th(ms): 1000, 99th(ms): 1000, 99.9th(ms): 1000
+[Summary] STOCK_LEVEL - Takes(s): 599.9, Count: 1521, TPM: 152.1, Sum(ms): 17188, Avg(ms): 11, 90th(ms): 20, 99th(ms): 40, 99.9th(ms): 64
+tpmC: 1599.4
+```
+
