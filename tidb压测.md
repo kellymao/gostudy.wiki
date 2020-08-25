@@ -184,6 +184,7 @@ UPDATE - Takes(s): 1.4, Count: 385, OPS: 282.0, Avg(us): 43540, Min(us): 9660, M
 
 安装方式
 >○ git clone https://github.com/pingcap/go-tpc.git
+
 >○ make build
 
 准备数据
