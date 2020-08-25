@@ -9,7 +9,7 @@
 
 ### 3. 启动
 
-  tiup cluster start tidb-test
+`  tiup cluster start tidb-test`
 
 ### 4. sysbench 测试
 
@@ -19,21 +19,14 @@
 
 \###  vim cofig 
 
-   mysql-host=127.0.0.1
-
+   `mysql-host=127.0.0.1
    mysql-port=4000
-
    mysql-user=root
-
    mysql-db=sbtest
-
    time=300
-
    threads=8
-
    report-interval=10
-
-   db-driver=mysql
+   db-driver=mysql`
 
 创建数据库：
 
