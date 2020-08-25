@@ -115,6 +115,12 @@ Threads fairness:
     execution time (avg/stddev):   300.0186/0.02
 
 ```
+![](https://github.com/kellymao/gostudy/blob/master/photo/1-0.png)
+![](https://github.com/kellymao/gostudy/blob/master/photo/1-1.png)
+![](https://github.com/kellymao/gostudy/blob/master/photo/1-2.png)
+![](https://github.com/kellymao/gostudy/blob/master/photo/1-3.png)
+![](https://github.com/kellymao/gostudy/blob/master/photo/1-4.png)
+![](https://github.com/kellymao/gostudy/blob/master/photo/1-5.png)
 
 ### 5.  go-ycsb测试
 
