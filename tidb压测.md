@@ -78,80 +78,110 @@ Initializing worker threads...
 Threads started!
 
 [ 10s ] thds: 8 tps: 112.38 qps: 2261.38 (r/w/o: 1584.51/451.32/225.56) lat (ms,95%): 106.75 err/s: 0.00 reconn/s: 0.00
+
 [ 20s ] thds: 8 tps: 112.10 qps: 2240.35 (r/w/o: 1568.24/447.91/224.21) lat (ms,95%): 101.13 err/s: 0.00 reconn/s: 0.00
+
 [ 30s ] thds: 8 tps: 115.00 qps: 2302.00 (r/w/o: 1610.90/461.10/230.00) lat (ms,95%): 95.81 err/s: 0.00 reconn/s: 0.00
 
 [ 280s ] thds: 8 tps: 122.30 qps: 2445.00 (r/w/o: 1711.60/488.80/244.60) lat (ms,95%): 90.78 err/s: 0.00 reconn/s: 0.00
+
 [ 290s ] thds: 8 tps: 132.50 qps: 2648.89 (r/w/o: 1853.70/530.20/265.00) lat (ms,95%): 82.96 err/s: 0.00 reconn/s: 0.00
+
 [ 300s ] thds: 8 tps: 126.70 qps: 2535.89 (r/w/o: 1775.79/506.70/253.40) lat (ms,95%): 90.78 err/s: 0.00 reconn/s: 0.00
+
 SQL statistics:
+
     queries performed:
+
         read:                            500136
+
         write:                           142896
+
         other:                           71448
+
         total:                           714480
+
     transactions:                        35724  (119.05 per sec.)
+
     queries:                             714480 (2380.93 per sec.)
+
     ignored errors:                      0      (0.00 per sec.)
+
     reconnects:                          0      (0.00 per sec.)
 
 General statistics:
+
     total time:                          300.0832s
+
     total number of events:              35724
 
 Latency (ms):
          min:                                 35.50
+
          avg:                                 67.19
+
          max:                                223.15
+
          95th percentile:                     95.81
+
          sum:                            2400148.53
 
 Threads fairness:
+
     events (avg/stddev):           4465.5000/13.32
+
     execution time (avg/stddev):   300.0186/0.02
 
 5. go-ycsb测试
+
 下载https://github.com/pingcap/go-ycsb 执行make完成安装
 
-## 加载数据1000000行
+\### 加载数据1000000行
 
 [root@VM_centos go-ycsb]# ./bin/go-ycsb load mysql -P workloads/workloada -p recordcount=1000000 -p mysql.host=127.0.0.1 -p mysql.port=4000 --threads 16
+
 ***************** properties *****************
+
 "scanproportion"="0"
+
 "operationcount"="1000"
+
 "requestdistribution"="uniform"
+
 "readproportion"="0.5"
+
 "insertproportion"="0"
+
 "workload"="core"
+
 "mysql.port"="4000"
+
 "threadcount"="16"
+
 "updateproportion"="0.5"
+
 "readallfields"="true"
+
 "recordcount"="1000000"
+
 "mysql.host"="127.0.0.1"
+
 "dotransactions"="false"
+
 **********************************************
+
 INSERT - Takes(s): 10.0, Count: 18786, OPS: 1879.1, Avg(us): 8474, Min(us): 324, Max(us): 52615, 99th(us): 31000, 99.9th(us): 40000, 99.99th(us): 53000
+
 INSERT - Takes(s): 20.0, Count: 28904, OPS: 1445.4, Avg(us): 11035, Min(us): 324, Max(us): 54079, 99th(us): 32000, 99.9th(us): 41000, 99.99th(us): 53000
+
 INSERT - Takes(s): 30.0, Count: 38529, OPS: 1284.4, Avg(us): 12417, Min(us): 324, Max(us): 67766, 99th(us): 33000, 99.9th(us): 41000, 99.99th(us): 55000
 
-## 测试 
+\### 测试 
+
 [root@VM_centos go-ycsb]# ./bin/go-ycsb run mysql -P workloads/workloada -p recordcount=10000 -p mysql.host=127.0.0.1 -p mysql.port=4000 --threads 256
-***************** properties *****************
-"mysql.host"="127.0.0.1"
-"threadcount"="256"
-"updateproportion"="0.5"
-"requestdistribution"="uniform"
-"recordcount"="10000"
-"operationcount"="1000"
-"insertproportion"="0"
-"workload"="core"
-"readallfields"="true"
-"scanproportion"="0"
-"dotransactions"="true"
-"mysql.port"="4000"
-"readproportion"="0.5"
-**********************************************
+
 Run finished, takes 1.424070106s
+
 READ   - Takes(s): 1.4, Count: 383, OPS: 270.1, Avg(us): 11648, Min(us): 674, Max(us): 40991, 99th(us): 34000, 99.9th(us): 41000, 99.99th(us): 41000
+
 UPDATE - Takes(s): 1.4, Count: 385, OPS: 282.0, Avg(us): 43540, Min(us): 9660, Max(us): 87642, 99th(us): 84000, 99.9th(us): 88000, 99.99th(us): 88000
