@@ -1,7 +1,7 @@
 ### 1. 编辑topo.yaml 配置文件，详细参数参考
 \### https://github.com/pingcap-incubator/tidb-in-action/blob/master/session4/chapter8/threadpool-optimize.md
 
-//: https://github.com/pingcap/docs-cn/blob/release-4.0/config-templates/complex-mini.yaml   详细配置模板
+\### https://github.com/pingcap/docs-cn/blob/release-4.0/config-templates/complex-mini.yaml   详细配置模板
 
 ### 2. 部署
 
@@ -17,24 +17,34 @@ tiup cluster start tidb-test
 
 配置文件参考示例如下：
 
-## vim cofig 
+\###  vim cofig 
 
 mysql-host=127.0.0.1
+
 mysql-port=4000
+
 mysql-user=root
+
 mysql-db=sbtest
+
 time=300
+
 threads=8
+
 report-interval=10
+
 db-driver=mysql
 
 创建数据库：
+
 create database sbtest;
 
 数据导入
+
 1). 在数据导入前，设置为乐观事务模式。在 MySQL 客户端中执行如下命令：
 
 set global tidb_disable_txn_auto_retry = off;
+
 然后退出客户端。TiDB 使用乐观事务模型，当发现并发冲突时，会回滚事务。将 tidb_disable_txn_auto_retry 设置为 off 会开启事务冲突后的自动重试机制，可以尽可能避免事务冲突报错导致 Sysbench 程序退出的问题。
 
 
@@ -47,13 +57,19 @@ set global tidb_trx_mode="optimistic" ;
 sysbench --config-file=config oltp_read_write --tables=32 --table-size=10000 prepare
 
 #ll /usr/share/sysbench/
+
 测试
+
 [root@VM_centos tidb]# sysbench --config-file=config oltp_read_write --tables=32 --table-size=10000 run 
+
 sysbench 1.0.9 (using system LuaJIT 2.0.4)
 
 Running the test with following options:
+
 Number of threads: 8
+
 Report intermediate results every 10 second(s)
+
 Initializing random number generator from current time
 
 
