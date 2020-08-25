@@ -1,5 +1,5 @@
 ### 1. 编辑topo.yaml 配置文件，详细参数参考
-[//]: # (https://github.com/pingcap-incubator/tidb-in-action/blob/master/session4/chapter8/threadpool-optimize.md)
+\### https://github.com/pingcap-incubator/tidb-in-action/blob/master/session4/chapter8/threadpool-optimize.md
 
 //: https://github.com/pingcap/docs-cn/blob/release-4.0/config-templates/complex-mini.yaml   详细配置模板
 
